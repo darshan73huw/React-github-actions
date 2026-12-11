@@ -77,6 +77,12 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
       - name: Install vercel cli
-        run: npm install --global vercel 
+        run: npm install --global vercel
       - name: Deployment on vercel
-        run: vercel --prod --yes --token= "${{ secrets.VERCELTOKEN }}" 
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCELTOKEN }}
+        run: |
+          if [ -z "$VERCELTOKEN" ]; then
+            echo "::error::VERCELTOKEN secret is not configured for this workflow."            exit 1
+          fi
+          vercel --prod --yes --project react-github-actions
