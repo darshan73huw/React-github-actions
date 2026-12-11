@@ -47,6 +47,9 @@ jobs:
   build-job:
     needs: [lint-job, test-job]
     runs-on: ubuntu-latest
+    env: 
+       VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID}}
+       VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -70,14 +73,9 @@ jobs:
           path: dist/
           retention-days: 7
 
-  deploy-job:
-    needs: [lint-job, test-job, build-job]
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
       - name: Install vercel cli
         run: npm install --global vercel
+
       - name: Deployment on vercel
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
@@ -86,4 +84,7 @@ jobs:
             echo "::error::Add a VERCEL_TOKEN or VERCELTOKEN repository secret for this workflow."
             exit 1
           fi
-          vercel deploy --prod --yes --project react-github-actions --create-if-missing
+          vercel deploy dist --prod --yes --project react-github-actions --create-if-missing
+
+
+     
