@@ -1,7 +1,7 @@
-name: "first workflow"
+name: first workflow
 on: push 
 jobs:
-     first-job:
+    first-job:
           runs-on: ubuntu-latest
           steps:
             - name: checkout
@@ -9,7 +9,9 @@ jobs:
               with:
                  node-version: 24
                  cache: npm
-            - name: install dependencies
+
+            - name: install dependency
               run: npm ci
-            - name: make react buildf
+
+            - name: make react build
               run: npm run build
