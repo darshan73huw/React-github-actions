@@ -81,9 +81,15 @@ jobs:
       - name: Deployment on vercel
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
         run: |
           if [ -z "$VERCEL_TOKEN" ]; then
             echo "::error::VERCEL_TOKEN secret is not configured for this workflow."
             exit 1
           fi
-          vercel --prod --yes --token "$VERCEL_TOKEN"
+          if [ -z "$VERCEL_ORG_ID" ] || [ -z "$VERCEL_PROJECT_ID" ]; then
+            echo "::error::VERCEL_ORG_ID and VERCEL_PROJECT_ID secrets are required to select the Vercel project."
+            exit 1
+          fi
+          vercel --prod --yes
