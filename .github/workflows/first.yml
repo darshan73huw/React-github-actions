@@ -80,10 +80,10 @@ jobs:
         run: npm install --global vercel
       - name: Deployment on vercel
         env:
-          VERCEL_TOKEN: ${{ secrets.VERCELTOKEN }}
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
         run: |
-          if [ -z "$VERCELTOKEN" ]; then
-            echo "::error::VERCELTOKEN secret is not configured for this workflow."
+          if [ -z "$VERCEL_TOKEN" ]; then
+            echo "::error::Add a VERCEL_TOKEN or VERCELTOKEN repository secret for this workflow."
             exit 1
           fi
           vercel deploy --prod --yes --project react-github-actions --create-if-missing
